@@ -2,8 +2,8 @@
   "common.guild_only": "Esto solo funciona dentro de un servidor.",
   "welcome.title": "## Bienvenido al servidor",
   "welcome.body": "¡Hola {user}! Lee las reglas y pulsa el botón de abajo para desbloquear la comunidad.",
-  "welcome.public_title": "## Bienvenido a BAD — Barcelona AI & Data Systems",
-  "welcome.public_body": "Lee las reglas de la comunidad y pulsa **Acepto las reglas** para obtener el rol member y desbloquear la comunidad.\n\nSé respetuoso, inclusivo y constructivo. El inglés es el idioma principal de la comunidad. Comparte experiencia práctica y profundidad técnica — nada de hype, ventas agresivas ni spam de reclutamiento. No compartas información confidencial ni datos personales. Da crédito al compartir el trabajo de otras personas. Nada de acoso, discurso de odio ni DMs no solicitados. Usa el canal adecuado y evita republicar lo mismo una y otra vez. Los moderadores pueden eliminar contenido que dañe a la comunidad.\n\nCuando seas member, usa `/presentarme` en introductions y `/roles` para intereses estéticos.",
+  "welcome.public_title": "## Bienvenido a nuestra comunidad de gaming y tecnología",
+  "welcome.public_body": "Encuentra compañeros, únete a una partida y comparte lo que juegas o construyes. Nuestra comunidad se centra en gaming (70 %) y tecnología (30 %), incluyendo IA, hardware y software.\n\nLee la guía del servidor y las normas publicadas, y pulsa **Acepto las normas** para recibir el rol base y acceder a la comunidad. Respeta a los demás, evita el acoso y el spam, usa los canales adecuados y protege la información privada.\n\nDespués de entrar, usa `/introduce` para presentarte y `/roles` para elegir tus intereses de gaming y tecnología. El staff revisa los rangos sociales; los roles de moderación y administración nunca son autoasignables.",
   "welcome.accept_button": "Acepto las reglas",
   "welcome.rules_link": "Leer las reglas",
   "welcome.not_for_you": "Este botón es para {user}. Pide a un moderador que ejecute `/bienvenida` o usa la tarjeta pública en start-here.",
@@ -52,5 +52,6 @@
   "introduce.card_title": "## {user} se une a la tripulación como **{name}**",
   "introduce.card_interests": "**Intereses:** {interests}",
   "introduce.posted_elsewhere": "¡Gracias! Tu presentación se ha publicado en {channel}.",
-  "introduce.post_failed": "No he podido publicar tu presentación. Inténtalo más tarde."
+  "introduce.post_failed": "No he podido publicar tu presentación. Inténtalo más tarde.",
+  "core.guild_not_allowed": "Esta aplicación no está disponible en este servidor o mensaje directo."
 }

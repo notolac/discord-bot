@@ -16,5 +16,6 @@
   "report.done": "Gracias, se ha avisado a los moderadores.",
   "report.mod_notice": "🚩 {reporter} reportó un mensaje de {author}: {link}\n> {excerpt}",
   "history.empty": "No hay registros de moderación para {target}.",
-  "history.header": "Últimos {count} registro(s) de {target}:"
+  "history.header": "Últimos {count} registro(s) de {target}:",
+  "core.guild_not_allowed": "Esta aplicación no está disponible en este servidor o mensaje directo."
 }

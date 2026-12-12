@@ -139,3 +139,17 @@ logs/ reports/ runtime output (gitignored)
 - [ ] Persist introductions (`reports/`) for `/introduce` re-runs.
 - [ ] Operator: grant Heimdal Send Messages on `#start-here` / `#rules` if the public card
       should live there (do not edit overwrites without an explicit yes).
+
+## Runtime guild isolation
+
+Set `DISCORD_ALLOWED_GUILD_ID` to the verified development guild ID in the local
+`.env` and restart the bot process. The router rejects commands, components,
+modal submissions and autocomplete from other guilds or DMs before resolving
+handlers or creating deferred work. Signed PING validation remains available.
+Leaving this setting unset preserves unrestricted routing. An empty or malformed
+value fails settings validation. `DISCORD_DEV_GUILD_ID` only selects the default
+command synchronization target; it does not restrict runtime interactions.
+
+Verify every configured role and channel against the allowed guild before enabling
+functional tests. Keep deployment values in ignored configuration. This runtime
+restriction does not uninstall the application or remove commands elsewhere.

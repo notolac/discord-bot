@@ -139,6 +139,12 @@ class Router:
         if interaction.type == InteractionType.PING:
             return DispatchResult(responses.pong())
 
+        allowed_guild = ctx.settings.discord_allowed_guild_id
+        if allowed_guild is not None and interaction.guild_id != allowed_guild:
+            if interaction.type == InteractionType.APPLICATION_COMMAND_AUTOCOMPLETE:
+                return DispatchResult(responses.autocomplete([]))
+            return DispatchResult(responses.ephemeral(ctx.t("core.guild_not_allowed", interaction)))
+
         if interaction.type == InteractionType.APPLICATION_COMMAND_AUTOCOMPLETE:
             handler = self._autocomplete.get(interaction.command_name or "")
             if handler is None:

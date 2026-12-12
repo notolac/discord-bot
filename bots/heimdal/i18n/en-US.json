@@ -2,8 +2,8 @@
   "common.guild_only": "This only works inside a server.",
   "welcome.title": "## Welcome to the server",
   "welcome.body": "Hi {user}! Please read the rules and press the button below to unlock the community.",
-  "welcome.public_title": "## Welcome to BAD — Barcelona AI & Data Systems",
-  "welcome.public_body": "Read the community rules, then press **I accept the rules** to get the member role and unlock the community.\n\nBe respectful, inclusive and constructive. English is the primary community language. Share practical experience and technical depth — no hype, aggressive sales or recruitment spam. Do not share confidential information or personal data. Give credit when sharing others' work. No harassment, hate speech or unsolicited DMs. Use the right channel and avoid repeated cross-posting. Moderators may remove content that harms the community.\n\nAfter you are a member, use `/introduce` in introductions and `/roles` for cosmetic interests.",
+  "welcome.public_title": "## Welcome to our gaming and technology community",
+  "welcome.public_body": "Find teammates, join a game and share what you are playing or building. Our community focuses on gaming (70%) and technology (30%), including AI, hardware and software.\n\nRead the server guide and published rules, then press **I accept the rules** to receive the base membership role and unlock the community. Respect other members, avoid harassment and spam, use the appropriate channels and protect private information.\n\nAfter joining, use `/introduce` for your introduction and `/roles` to choose your gaming and technology interests. Social ranks are reviewed by staff; moderator and administrator roles are never self-assignable.",
   "welcome.accept_button": "I accept the rules",
   "welcome.rules_link": "Read the rules",
   "welcome.not_for_you": "This button is meant for {user}. Ask a moderator to run `/welcome` for you, or use the public card in start-here.",
@@ -52,5 +52,6 @@
   "introduce.card_title": "## {user} joined the crew as **{name}**",
   "introduce.card_interests": "**Interests:** {interests}",
   "introduce.posted_elsewhere": "Thanks! Your introduction was posted in {channel}.",
-  "introduce.post_failed": "I could not post your introduction. Please try again later."
+  "introduce.post_failed": "I could not post your introduction. Please try again later.",
+  "core.guild_not_allowed": "This app is unavailable in this server or direct message."
 }

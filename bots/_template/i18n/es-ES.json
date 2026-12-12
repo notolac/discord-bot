@@ -1,3 +1,4 @@
 {
-  "ping.reply": "¡Pong, {user}!"
+  "ping.reply": "¡Pong, {user}!",
+  "core.guild_not_allowed": "Esta aplicación no está disponible en este servidor o mensaje directo."
 }
