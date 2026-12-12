@@ -52,5 +52,6 @@
   "introduce.card_title": "## {user} se une a la tripulación como **{name}**",
   "introduce.card_interests": "**Intereses:** {interests}",
   "introduce.posted_elsewhere": "¡Gracias! Tu presentación se ha publicado en {channel}.",
-  "introduce.post_failed": "No he podido publicar tu presentación. Inténtalo más tarde."
+  "introduce.post_failed": "No he podido publicar tu presentación. Inténtalo más tarde.",
+  "core.guild_not_allowed": "Esta aplicación no está disponible en este servidor o mensaje directo."
 }

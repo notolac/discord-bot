@@ -157,3 +157,109 @@ def test_app_routes_command_and_schedules_background(keypair, signer, command_in
         body, headers = signer(command_interaction("slow"))
         response = client.post("/interactions", content=body, headers=headers).json()
         assert response == {"type": 5}
+
+
+@pytest.mark.parametrize("guild_id", ["3003", "9999", None])
+@pytest.mark.parametrize("kind", [2, 3, 4, 5])
+@pytest.mark.parametrize("defer", [False, True])
+async def test_guild_restriction_blocks_handlers_and_effects(
+    keypair, command_interaction, guild_id, kind, defer
+):
+    settings = make_settings(keypair[1])
+    settings.discord_allowed_guild_id = "3003"
+    router = Router()
+    calls = []
+    requests = []
+
+    def transport(request):
+        requests.append(request)
+        return httpx.Response(200, json={})
+
+    async def handler(interaction, ctx):
+        calls.append(interaction.type)
+        await ctx.client.request("GET", "/users/@me")
+        return responses.ephemeral("done")
+
+    router.command("effect", defer=defer)(handler)
+    router.component("effect", defer=defer)(handler)
+    router.modal("effect", defer=defer)(handler)
+    router.autocomplete("effect")(handler)
+    payload = command_interaction("effect", guild_id=guild_id, type=kind)
+    if kind in (3, 5):
+        payload["data"] = {"custom_id": "effect", "component_type": 2, "components": []}
+    ctx = make_ctx(settings, transport)
+    result = await router.dispatch(Interaction.model_validate(payload), ctx)
+    if guild_id != "3003":
+        assert result.background is None
+        assert calls == []
+        assert requests == []
+        if kind == 4:
+            assert result.response == responses.autocomplete([])
+        else:
+            assert result.response["type"] == 4
+            assert result.response["data"]["flags"] == 64
+    else:
+        if result.background is not None:
+            await result.background
+        assert len(calls) == 1
+        assert requests
+    await ctx.client.aclose()
+
+
+def test_restricted_app_still_validates_ping_and_signatures(keypair, signer):
+    settings = make_settings(keypair[1])
+    settings.discord_allowed_guild_id = "3003"
+    app = create_app(settings, Router(), client=DiscordClient("secret"))
+    with TestClient(app) as client:
+        body, headers = signer({"type": 1})
+        assert client.post("/interactions", content=body, headers=headers).json() == {"type": 1}
+        assert client.post("/interactions", content=body).status_code == 401
+
+
+@pytest.mark.parametrize("value", ["", "invalid", "123,456"])
+def test_invalid_allowed_guild_fails_settings_validation(keypair, value):
+    from pydantic import ValidationError
+
+    with pytest.raises(ValidationError):
+        DiscordSettings(
+            **{**make_settings(keypair[1]).model_dump(), "discord_allowed_guild_id": value}
+        )
+
+
+@pytest.mark.parametrize("kind", [2, 3, 4, 5])
+def test_signed_foreign_guild_request_never_reaches_handler(
+    keypair, signer, command_interaction, kind
+):
+    settings = make_settings(keypair[1])
+    settings.discord_allowed_guild_id = "3003"
+    router = Router()
+    calls = []
+    requests = []
+
+    async def handler(interaction, ctx):
+        calls.append(interaction)
+        await ctx.client.request("GET", "/users/@me")
+        return responses.ephemeral("done")
+
+    router.command("effect", defer=True)(handler)
+    router.component("effect", defer=True)(handler)
+    router.modal("effect", defer=True)(handler)
+    router.autocomplete("effect")(handler)
+
+    def transport(request):
+        requests.append(request)
+        return httpx.Response(200, json={})
+
+    app = create_app(
+        settings, router, client=DiscordClient("secret", transport=httpx.MockTransport(transport))
+    )
+    payload = command_interaction("effect", guild_id="9999", type=kind)
+    if kind in (3, 5):
+        payload["data"] = {"custom_id": "effect", "component_type": 2, "components": []}
+    with TestClient(app) as client:
+        body, headers = signer(payload)
+        response = client.post("/interactions", content=body, headers=headers)
+        assert response.status_code == 200
+        assert response.json()["type"] == (8 if kind == 4 else 4)
+    assert calls == []
+    assert requests == []

@@ -23,6 +23,11 @@ class DiscordSettings(BaseSettings):
     discord_dev_guild_id: str | None = Field(
         default=None, description="Test server id; default target for guild command sync"
     )
+    discord_allowed_guild_id: str | None = Field(
+        default=None,
+        pattern=r"^[0-9]+$",
+        description="Runtime guild restriction; unset permits all guilds and DMs",
+    )
     discord_prod_guild_id: str | None = Field(
         default=None,
         description="Production server id (same token). Never an implicit sync/admin default",

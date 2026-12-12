@@ -16,5 +16,6 @@
   "report.done": "Thanks, the moderators have been notified.",
   "report.mod_notice": "🚩 {reporter} reported a message by {author}: {link}\n> {excerpt}",
   "history.empty": "No moderation records for {target}.",
-  "history.header": "Last {count} record(s) for {target}:"
+  "history.header": "Last {count} record(s) for {target}:",
+  "core.guild_not_allowed": "This app is unavailable in this server or direct message."
 }

@@ -52,5 +52,6 @@
   "introduce.card_title": "## {user} joined the crew as **{name}**",
   "introduce.card_interests": "**Interests:** {interests}",
   "introduce.posted_elsewhere": "Thanks! Your introduction was posted in {channel}.",
-  "introduce.post_failed": "I could not post your introduction. Please try again later."
+  "introduce.post_failed": "I could not post your introduction. Please try again later.",
+  "core.guild_not_allowed": "This app is unavailable in this server or direct message."
 }
